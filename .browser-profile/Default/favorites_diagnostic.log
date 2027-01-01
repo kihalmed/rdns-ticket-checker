@@ -1,0 +1,21 @@
+2026-12-30 16:54:38.239: [INFO] CurrentProfilePath: C:\Users\mohamed.ki\Desktop\rDNS checker\.browser-profile\Default
+2026-12-30 16:54:38.239: [INFO] Profiles total count: 1
+2026-12-30 16:54:38.239: [INFO] Profile: name=Profile 1 path=C:\Users\mohamed.ki\Desktop\rDNS checker\.browser-profile\Default lastActive=null
+2026-12-30 16:54:38.239: [INFO] LastUsedProfileDir: C:\Users\mohamed.ki\Desktop\rDNS checker\.browser-profile\Default
+2026-12-30 16:54:38.239: [INFO] VisibilityChanged: 0
+2026-12-30 16:54:38.298: [INFO] OnDoneLoading sync enabled: 0
+2026-12-30 16:54:38.298: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-30 16:54:38.298: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-30 16:54:38.298: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-30 17:00:00.197: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-30 17:00:42.557: [INFO] CurrentProfilePath: C:\Users\mohamed.ki\Desktop\rDNS checker\.browser-profile\Default
+2026-12-30 17:00:42.557: [INFO] Profiles total count: 1
+2026-12-30 17:00:42.557: [INFO] Profile: name=Profile 1 path=C:\Users\mohamed.ki\Desktop\rDNS checker\.browser-profile\Default lastActive=2026-12-30T16:59:44.009Z
+2026-12-30 17:00:42.557: [INFO] LastUsedProfileDir: C:\Users\mohamed.ki\Desktop\rDNS checker\.browser-profile\Default
+2026-12-30 17:00:42.557: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mohamed.ki\Desktop\rDNS checker\.browser-profile\Default lastActive=2026-12-30T16:59:44.009Z
+2026-12-30 17:00:42.557: [INFO] VisibilityChanged: 0
+2026-12-30 17:00:42.611: [INFO] OnDoneLoading sync enabled: 0
+2026-12-30 17:00:42.611: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-30 17:00:42.611: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-30 17:00:42.611: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-30 17:00:46.293: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

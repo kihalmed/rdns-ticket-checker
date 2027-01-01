@@ -1,0 +1,5 @@
+2026/12/30-17:00:42.616 4fbc Recovering log #3
+2026/12/30-17:00:42.616 4fbc Level-0 table #5: started
+2026/12/30-17:00:42.622 4fbc Level-0 table #5: 378 bytes OK
+2026/12/30-17:00:42.635 4fbc Delete type=0 #3
+2026/12/30-17:00:42.635 4fbc Delete type=3 #2

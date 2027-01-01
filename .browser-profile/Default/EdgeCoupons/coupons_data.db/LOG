@@ -1,0 +1,8 @@
+2026/12/30-17:00:45.710 5f90 Recovering log #4
+2026/12/30-17:00:45.710 5f90 Level-0 table #7: started
+2026/12/30-17:00:45.716 5f90 Level-0 table #7: 208 bytes OK
+2026/12/30-17:00:45.733 5f90 Delete type=0 #4
+2026/12/30-17:00:45.733 5f90 Delete type=3 #2
+2026/12/30-17:00:45.803 29bc Level-0 table #10: started
+2026/12/30-17:00:45.860 29bc Level-0 table #10: 683224 bytes OK
+2026/12/30-17:00:45.864 29bc Delete type=0 #8
