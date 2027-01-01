@@ -29,8 +29,12 @@ function ticketUrl(subject = "rdns", status = "all") {
 async function getBrowser() {
   if (context && ticketPage && !ticketPage.isClosed()) return { context, ticketPage };
   fs.mkdirSync(profileDir, { recursive: true });
+  const isWindowsDesktop = process.platform === "win32" && !process.env.CI;
   try {
-    context = await chromium.connectOverCDP("http://127.0.0.1:9222");
+    if (isWindowsDesktop) {
+      context = await chromium.connectOverCDP("http://127.0.0.1:9222");
+    }
+    if (!context) throw new Error("Start a new browser context.");
     ticketPage = context.pages().find(page => page.url().includes("itryio.com")) ||
       context.pages()[0] ||
       await context.newPage();
@@ -39,10 +43,14 @@ async function getBrowser() {
     context = null;
   }
   context = await chromium.launchPersistentContext(profileDir, {
-    headless: false,
-    executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    headless: process.env.CI ? true : !isWindowsDesktop,
+    ...(isWindowsDesktop
+      ? { executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" }
+      : {}),
     ignoreDefaultArgs: ["--no-sandbox"],
-    args: ["--start-maximized", "--remote-debugging-port=9222"]
+    args: isWindowsDesktop
+      ? ["--start-maximized", "--remote-debugging-port=9222"]
+      : ["--no-sandbox"]
   });
   ticketPage = context.pages()[0] || await context.newPage();
   return { context, ticketPage };

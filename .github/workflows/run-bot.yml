@@ -1,0 +1,45 @@
+name: Run Ticket Checker
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start and verify ticket checker
+        env:
+          CI: true
+          USERNAME: ${{ secrets.TICKET_USERNAME }}
+          PASSWORD: ${{ secrets.TICKET_PASSWORD }}
+        run: |
+          npm start > server.log 2>&1 &
+          server_pid=$!
+          for attempt in {1..30}; do
+            if curl --fail --silent --show-error http://127.0.0.1:3000/ > /dev/null; then
+              echo "Ticket Checker started successfully"
+              kill "$server_pid"
+              wait "$server_pid" || true
+              exit 0
+            fi
+            sleep 2
+          done
+          cat server.log
+          kill "$server_pid" || true
+          exit 1
