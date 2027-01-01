@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rDNS Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">&gt;<b>_</b></span><strong>rDNS Checker</strong><small>Reverse DNS verification</small></div>
+    <button id="theme" class="icon-button" title="Toggle theme">🌙</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head"><h1>Ticket selection</h1></div>
+      <div class="panel-body">
+        <label for="subject">Subject filter</label>
+        <input id="subject" value="rdns" autocomplete="off">
+
+        <label for="status">Ticket status</label>
+        <select id="status">
+          <option value="all">All RDNS tickets</option>
+          <option value="resolved">Resolved RDNS tickets</option>
+          <option value="unresolved">Unresolved RDNS tickets</option>
+        </select>
+
+        <div class="actions">
+          <button id="open" class="button primary">Open in Chrome</button>
+          <button id="extract" class="button">Extract open tickets</button>
+          <button id="stop-extract" class="button danger" disabled>Stop extracting</button>
+        </div>
+        <div id="ticket-status" class="status" role="status"></div>
+      </div>
+
+      <div class="panel-head input-head"><h2>Input</h2></div>
+      <div class="panel-body input-body">
+        <textarea id="input" spellcheck="false" placeholder="95.216.91.196 / vst132&#10;mta01.elisunshop.com,95.216.91.196"></textarea>
+        <div class="actions">
+          <button id="check" class="button primary">Check rDNS</button>
+          <button id="load" class="button">Open TXT file</button>
+          <button id="clear" class="button">Clear</button>
+          <input id="file" type="file" accept=".txt,.csv,text/plain" hidden>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h1>Results</h1>
+        <div class="toolbar">
+          <select id="resolver" title="DNS resolver">
+            <option value="google">Google DNS</option>
+            <option value="cloudflare">Cloudflare DNS</option>
+          </select>
+          <button id="copy" class="button" disabled>Copy results</button>
+        </div>
+      </div>
+      <div class="panel-body results-body">
+        <div id="stats" class="stats" hidden>
+          <span class="chip good">Matched <b id="okCount">0</b></span>
+          <span class="chip bad">Not updated <b id="badCount">0</b></span>
+        </div>
+        <pre id="output"><span class="muted">Select tickets, extract their conversations, then check rDNS.</span></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
