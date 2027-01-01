@@ -22,4 +22,4 @@
 - `package.json` and `package-lock.json` - Node.js dependencies
 - `start.bat` - Windows launcher
 
-Generated folders such as `node_modules/`, `.browser-profile/`, and `.chrome-profile/` are excluded. Do not commit browser profiles because they may contain login session data.
+The `.browser-profile/` and `.chrome-profile/` folders are excluded because they may contain login session data. Install dependencies with `npm install` instead of committing generated caches or browser profiles.
